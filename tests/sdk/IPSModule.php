@@ -245,6 +245,22 @@ trait IPSModuleCore
         return $vid;
     }
 
+    protected function SetValue($Ident, $Value)
+    {
+        $vid = Kernel::findIdent($this->InstanceID, (string)$Ident);
+        if ($vid <= 0) {
+            Kernel::warn(sprintf('Ident %s wurde nicht gefunden', (string)$Ident));
+            return false;
+        }
+        return Kernel::setValue($vid, $Value, null);
+    }
+
+    protected function GetValue($Ident)
+    {
+        $vid = Kernel::findIdent($this->InstanceID, (string)$Ident);
+        return $vid > 0 ? Kernel::getValue($vid, null) : false;
+    }
+
     protected function EnableAction($Ident)
     {
         return $this->setAction((string)$Ident, $this->InstanceID);

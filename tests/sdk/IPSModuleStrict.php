@@ -275,6 +275,27 @@ class IPSModuleStrict implements IPSModuleBase
         return true;
     }
 
+    /** Symcon: SetValue/GetValue of the module base address a child variable by ident. */
+    protected function SetValue(string $Ident, mixed $Value): bool
+    {
+        $vid = Kernel::findIdent($this->InstanceID, $Ident);
+        if ($vid <= 0) {
+            Kernel::warn(sprintf('Ident %s wurde nicht gefunden', $Ident));
+            return false;
+        }
+        return Kernel::setValue($vid, $Value, null);
+    }
+
+    protected function GetValue(string $Ident): mixed
+    {
+        $vid = Kernel::findIdent($this->InstanceID, $Ident);
+        if ($vid <= 0) {
+            Kernel::warn(sprintf('Ident %s wurde nicht gefunden', $Ident));
+            return false;
+        }
+        return Kernel::getValue($vid, null);
+    }
+
     protected function EnableAction(string $Ident): bool
     {
         return (bool)$this->coreEnableAction($Ident);
