@@ -261,6 +261,13 @@ trait IPSModuleCore
         return $vid > 0 ? Kernel::getValue($vid, null) : false;
     }
 
+    /** Symcon 8.1+: native webhook registration (here only recorded). */
+    protected function RegisterHook($HookPath)
+    {
+        Kernel::$instances[$this->InstanceID]['hooks'][(string)$HookPath] = true;
+        return true;
+    }
+
     protected function EnableAction($Ident)
     {
         return $this->setAction((string)$Ident, $this->InstanceID);

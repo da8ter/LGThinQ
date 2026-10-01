@@ -296,6 +296,13 @@ class IPSModuleStrict implements IPSModuleBase
         return Kernel::getValue($vid, null);
     }
 
+    /** Symcon 8.1+: native webhook registration (here only recorded). */
+    protected function RegisterHook(string $HookPath): bool
+    {
+        Kernel::$instances[$this->InstanceID]['hooks'][$HookPath] = true;
+        return true;
+    }
+
     protected function EnableAction(string $Ident): bool
     {
         return (bool)$this->coreEnableAction($Ident);
