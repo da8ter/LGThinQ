@@ -55,7 +55,7 @@ final class Kernel
     public static function reset(): void
     {
         self::$objects = self::$variables = self::$instances = self::$modules = [];
-        self::$log = self::$debug = self::$warnings = self::$failMaintain = self::$messageTrace = [];
+        self::$log = self::$debug = self::$warnings = self::$failMaintain = self::$messageTrace = self::$updateQueue = [];
         self::$runlevel = KR_READY;
         self::$language = 'de';
         self::$nextId = 10000;
@@ -262,8 +262,10 @@ final class Kernel
         if ($new !== $var['value']) {
             $var['changed'] = $now;
         }
+        $old = $var['value'];
         $var['value'] = $new;
         $var['updated'] = $now;
+        self::queueUpdate($id, [$new, $new !== $old, $old, $now]); // wie Symcon: VM_UPDATE bei jedem Schreiben, asynchron
         return true;
     }
 

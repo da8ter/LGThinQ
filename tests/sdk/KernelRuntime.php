@@ -51,6 +51,31 @@ trait KernelRuntime
         }
     }
 
+    /** @var array<int, array{0: int, 1: array<int, mixed>}> VM_UPDATE-Meldungen, die noch nicht zugestellt sind */
+    public static array $updateQueue = [];
+
+    /** Merkt eine Variablenänderung vor, wenn jemand VM_UPDATE auf diese Variable hört (sonst wäre die Warteschlange nur Ballast). */
+    public static function queueUpdate(int $id, array $data): void
+    {
+        foreach (self::$instances as $inst) {
+            if (in_array(VM_UPDATE, $inst['messages'][$id] ?? [], true)) {
+                self::$updateQueue[] = [$id, $data];
+                return;
+            }
+        }
+    }
+
+    /** Stellt vorgemerkte VM_UPDATE-Meldungen zu, auch solche, die dabei neu entstehen. @return int Zahl der Meldungen */
+    public static function deliverUpdates(int $max = 500): int
+    {
+        $n = 0;
+        while (self::$updateQueue !== [] && $n++ < $max) {
+            [$id, $data] = array_shift(self::$updateQueue);
+            self::sendMessage($id, VM_UPDATE, $data);
+        }
+        return $n;
+    }
+
     public static function sendMessage(int $senderId, int $message, array $data = []): void
     {
         foreach (self::$instances as $id => $inst) {
