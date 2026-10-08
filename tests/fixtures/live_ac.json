@@ -1,6 +1,6 @@
 {
     "_quelle": {
-        "geraet": "LG Klimaanlage RAC_056905_WW am Symcon-9.1-Docker (Instanz 28624), gelesen am 2026-09-25 aus settings.json",
+        "geraet": "LG Klimaanlage RAC_056905_WW auf einem Symcon-9.1-Testsystem, gelesen am 2026-09-25 aus den Attributen der Geräte-Instanz",
         "profil": "Attribut LastProfile. Dort lag es schon OHNE die property-Hülle (fetchProfileFromAPI entfernt sie, Befund F5); hier wieder eingehüllt, wie GET devices/{id}/profile es liefert. Ob die echte Antwort zusätzlich notification/error enthält, ist nicht bekannt.",
         "status": "Attribut LastStatus (Stand nach GetStatus und Pushes).",
         "anonymisiert": "deviceId ersetzt; sonst unverändert."
