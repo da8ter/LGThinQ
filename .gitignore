@@ -1,5 +1,7 @@
 .planning/
 CLAUDE.md
-.claude/
+# Lokale Claude-Werkzeuge bleiben draußen, das Projektgedächtnis nicht
+.claude/*
+!.claude/docs/
 .API References/
 .DS_Store

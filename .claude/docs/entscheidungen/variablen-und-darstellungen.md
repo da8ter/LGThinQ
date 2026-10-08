@@ -1,6 +1,6 @@
 # Variablen, Darstellungen, Namen
 
-Wie aus LGs Profil Variablen werden. Plattformregeln (strenge Darstellungs-Parameter, Options-Schlüssel, `OPTIONS` als JSON-String) stehen im Plattformwissen: `../List/docs/plattform/variablen-und-darstellungen.md`.
+Wie aus LGs Profil Variablen werden. Plattformregeln (strenge Darstellungs-Parameter, Options-Schlüssel, `OPTIONS` als JSON-String) stehen im Plattformwissen: `../List/.claude/docs/plattform/variablen-und-darstellungen.md`.
 
 ## Entscheidungen
 

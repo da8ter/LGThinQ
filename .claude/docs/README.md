@@ -17,7 +17,7 @@ Jede Datei endet mit „Stand: geprüft gegen den Code am …“. Ändert ein Co
 
 ## Symcon-Plattform
 
-Gemessenes Symcon-Verhalten, das für alle Module gilt (HEX-Datenfluss unter Module Strict, strenge Darstellungs-Parameter, Warnungen statt Exceptions …), steht zentral in der SymDo-Bibliothek: https://github.com/da8ter/SymDo-Family-Organizer/tree/SymDo-Beta/docs/plattform (lokal `../List/docs/plattform/`). Hier nicht kopieren.
+Gemessenes Symcon-Verhalten, das für alle Module gilt (HEX-Datenfluss unter Module Strict, strenge Darstellungs-Parameter, Warnungen statt Exceptions …), steht zentral in der SymDo-Bibliothek: https://github.com/da8ter/SymDo-Family-Organizer/tree/SymDo-Beta/.claude/docs/plattform (lokal `../List/.claude/docs/plattform/`). Hier nicht kopieren.
 
 ## Stand
 
