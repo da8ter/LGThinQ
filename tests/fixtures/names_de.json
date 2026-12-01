@@ -666,6 +666,10 @@
             "\"ERROR\"=Fehler"
         ],
         "STATUS": "Status",
+        "TIMER_PROGRESS": [
+            "Fortschritt",
+            "SUFFIX= %"
+        ],
         "TIMER_RELATIVE_HOUR_TO_START": [
             "Startzeit Relativ (Stunden)",
             "SUFFIX= h"
@@ -682,6 +686,7 @@
             "Verbleibende Minuten",
             "SUFFIX= min"
         ],
+        "TIMER_REMAIN_TIME": "Restzeit",
         "TIMER_TOTAL_HOUR": [
             "Gesamtdauer (Stunden)",
             "SUFFIX= h"
@@ -689,7 +694,8 @@
         "TIMER_TOTAL_MINUTE": [
             "Gesamtdauer (Minuten)",
             "SUFFIX= min"
-        ]
+        ],
+        "TIMER_TOTAL_TIME": "Gesamtdauer"
     },
     "door_lock": {
         "BATTERY_PERCENT": [
@@ -785,6 +791,10 @@
             "\"END\"=Fertig"
         ],
         "STATUS": "Status",
+        "TIMER_PROGRESS": [
+            "Fortschritt",
+            "SUFFIX= %"
+        ],
         "TIMER_RELATIVE_HOUR_TO_STOP": [
             "Stoppzeit Relativ (Stunden)",
             "SUFFIX= h"
@@ -801,6 +811,7 @@
             "Verbleibende Minuten",
             "SUFFIX= min"
         ],
+        "TIMER_REMAIN_TIME": "Restzeit",
         "TIMER_TOTAL_HOUR": [
             "Gesamtdauer (Stunden)",
             "SUFFIX= h"
@@ -808,7 +819,8 @@
         "TIMER_TOTAL_MINUTE": [
             "Gesamtdauer (Minuten)",
             "SUFFIX= min"
-        ]
+        ],
+        "TIMER_TOTAL_TIME": "Gesamtdauer"
     },
     "fire_sensor": {
         "BATTERY_PERCENT": [
@@ -964,6 +976,7 @@
             "Verbleibende Sekunden",
             "SUFFIX= s"
         ],
+        "TIMER_REMAIN_TIME": "Restzeit",
         "VENTILATION_FAN_SPEED": "Windstärke"
     },
     "humidifier": {
@@ -1291,6 +1304,10 @@
             "\"REFRESHING\"=Auffrischen"
         ],
         "STATUS": "Status",
+        "TIMER_PROGRESS": [
+            "Fortschritt",
+            "SUFFIX= %"
+        ],
         "TIMER_RELATIVE_HOUR_TO_STOP": [
             "Stoppzeit Relativ (Stunden)",
             "SUFFIX= h"
@@ -1307,6 +1324,7 @@
             "Verbleibende Minuten",
             "SUFFIX= min"
         ],
+        "TIMER_REMAIN_TIME": "Restzeit",
         "TIMER_TOTAL_HOUR": [
             "Gesamtdauer (Stunden)",
             "SUFFIX= h"
@@ -1314,7 +1332,8 @@
         "TIMER_TOTAL_MINUTE": [
             "Gesamtdauer (Minuten)",
             "SUFFIX= min"
-        ]
+        ],
+        "TIMER_TOTAL_TIME": "Gesamtdauer"
     },
     "microwave_oven": {
         "ERROR_LAST": "Letzter Fehler",
@@ -1346,6 +1365,7 @@
             "Verbleibende Sekunden",
             "SUFFIX= s"
         ],
+        "TIMER_REMAIN_TIME": "Restzeit",
         "VENTILATION_FAN_SPEED": "Windstärke"
     },
     "mini_washcombo": {
@@ -1397,6 +1417,10 @@
             "\"RUNNING\"=Läuft"
         ],
         "STATUS": "Status",
+        "TIMER_PROGRESS": [
+            "Fortschritt",
+            "SUFFIX= %"
+        ],
         "TIMER_RELATIVE_HOUR_TO_STOP": [
             "Stoppzeit Relativ (Stunden)",
             "SUFFIX= h"
@@ -1413,6 +1437,7 @@
             "Verbleibende Minuten",
             "SUFFIX= min"
         ],
+        "TIMER_REMAIN_TIME": "Restzeit",
         "TIMER_TOTAL_HOUR": [
             "Gesamtdauer (Stunden)",
             "SUFFIX= h"
@@ -1420,7 +1445,8 @@
         "TIMER_TOTAL_MINUTE": [
             "Gesamtdauer (Minuten)",
             "SUFFIX= min"
-        ]
+        ],
+        "TIMER_TOTAL_TIME": "Gesamtdauer"
     },
     "motion_sensor": {
         "BATTERY_PERCENT": [
@@ -1495,7 +1521,8 @@
         "TIMER_REMAIN_SECOND": [
             "Verbleibende Sekunden",
             "SUFFIX= s"
-        ]
+        ],
+        "TIMER_REMAIN_TIME": "Restzeit"
     },
     "pet_peeder": {
         "ERROR_LAST": "Letzter Fehler",
@@ -1773,7 +1800,8 @@
         "TIMER_RUNNING_MINUTE": [
             "Running Minute",
             "SUFFIX= min"
-        ]
+        ],
+        "TIMER_RUNNING_TIME": "Laufzeit"
     },
     "signage": {
         "AUDIO_SOUND_BALANCE": "Sound Balance",
@@ -2077,6 +2105,10 @@
             "\"ERROR\"=Fehler"
         ],
         "STATUS": "Status",
+        "TIMER_PROGRESS": [
+            "Fortschritt",
+            "SUFFIX= %"
+        ],
         "TIMER_RELATIVE_HOUR_TO_STOP": [
             "Stoppzeit Relativ (Stunden)",
             "SUFFIX= h"
@@ -2093,6 +2125,7 @@
             "Verbleibende Minuten",
             "SUFFIX= min"
         ],
+        "TIMER_REMAIN_TIME": "Restzeit",
         "TIMER_TOTAL_HOUR": [
             "Gesamtdauer (Stunden)",
             "SUFFIX= h"
@@ -2100,7 +2133,8 @@
         "TIMER_TOTAL_MINUTE": [
             "Gesamtdauer (Minuten)",
             "SUFFIX= min"
-        ]
+        ],
+        "TIMER_TOTAL_TIME": "Gesamtdauer"
     },
     "switch_strip": {
         "ERROR_LAST": "Letzter Fehler",
@@ -2463,6 +2497,10 @@
             "\"ERROR\"=Fehler"
         ],
         "STATUS": "Status",
+        "TIMER_PROGRESS": [
+            "Fortschritt",
+            "SUFFIX= %"
+        ],
         "TIMER_RELATIVE_HOUR_TO_START": [
             "Startzeit Relativ (Stunden)",
             "SUFFIX= h"
@@ -2479,6 +2517,7 @@
             "Verbleibende Minuten",
             "SUFFIX= min"
         ],
+        "TIMER_REMAIN_TIME": "Restzeit",
         "TIMER_TOTAL_HOUR": [
             "Gesamtdauer (Stunden)",
             "SUFFIX= h"
@@ -2486,7 +2525,8 @@
         "TIMER_TOTAL_MINUTE": [
             "Gesamtdauer (Minuten)",
             "SUFFIX= min"
-        ]
+        ],
+        "TIMER_TOTAL_TIME": "Gesamtdauer"
     },
     "washtower": {
         "DRYER_OPERATION_DRYER_OPERATION_MODE": [
@@ -2509,6 +2549,10 @@
             "\"WRINKLE_CARE\"=Knitterschutz",
             "\"END\"=Fertig"
         ],
+        "DRYER_TIMER_PROGRESS": [
+            "Dryer Fortschritt",
+            "SUFFIX= %"
+        ],
         "DRYER_TIMER_REMAIN_HOUR": [
             "Dryer Verbleibende Stunden",
             "SUFFIX= h"
@@ -2517,6 +2561,7 @@
             "Dryer Verbleibende Minuten",
             "SUFFIX= min"
         ],
+        "DRYER_TIMER_REMAIN_TIME": "Dryer Restzeit",
         "DRYER_TIMER_TOTAL_HOUR": [
             "Dryer Gesamtdauer (Stunden)",
             "SUFFIX= h"
@@ -2525,6 +2570,7 @@
             "Dryer Gesamtdauer (Minuten)",
             "SUFFIX= min"
         ],
+        "DRYER_TIMER_TOTAL_TIME": "Dryer Gesamtdauer",
         "ERROR_LAST": "Letzter Fehler",
         "INFO": "Info",
         "LASTUPDATE": "Letzte Aktualisierung",
@@ -2563,6 +2609,10 @@
             "\"ADD_DRAIN\"=Add Drain",
             "\"SOAKING\"=Einweichen"
         ],
+        "WASHER_TIMER_PROGRESS": [
+            "Washer Fortschritt",
+            "SUFFIX= %"
+        ],
         "WASHER_TIMER_RELATIVE_HOUR_TO_START": [
             "Washer Startzeit Relativ (Stunden)",
             "SUFFIX= h"
@@ -2579,6 +2629,7 @@
             "Washer Verbleibende Minuten",
             "SUFFIX= min"
         ],
+        "WASHER_TIMER_REMAIN_TIME": "Washer Restzeit",
         "WASHER_TIMER_TOTAL_HOUR": [
             "Washer Gesamtdauer (Stunden)",
             "SUFFIX= h"
@@ -2586,7 +2637,8 @@
         "WASHER_TIMER_TOTAL_MINUTE": [
             "Washer Gesamtdauer (Minuten)",
             "SUFFIX= min"
-        ]
+        ],
+        "WASHER_TIMER_TOTAL_TIME": "Washer Gesamtdauer"
     },
     "washtower_dryer": {
         "ERROR_LAST": [
@@ -2631,6 +2683,10 @@
             "\"WRINKLE_CARE\"=Knitterschutz"
         ],
         "STATUS": "Status",
+        "TIMER_PROGRESS": [
+            "Fortschritt",
+            "SUFFIX= %"
+        ],
         "TIMER_RELATIVE_HOUR_TO_STOP": [
             "Stoppzeit Relativ (Stunden)",
             "SUFFIX= h"
@@ -2647,6 +2703,7 @@
             "Verbleibende Minuten",
             "SUFFIX= min"
         ],
+        "TIMER_REMAIN_TIME": "Restzeit",
         "TIMER_TOTAL_HOUR": [
             "Gesamtdauer (Stunden)",
             "SUFFIX= h"
@@ -2654,7 +2711,8 @@
         "TIMER_TOTAL_MINUTE": [
             "Gesamtdauer (Minuten)",
             "SUFFIX= min"
-        ]
+        ],
+        "TIMER_TOTAL_TIME": "Gesamtdauer"
     },
     "washtower_washer": {
         "CYCLE_CYCLE_COUNT": "Waschzyklen",
@@ -2708,6 +2766,10 @@
             "\"PREWASH\"=Vorwäsche"
         ],
         "STATUS": "Status",
+        "TIMER_PROGRESS": [
+            "Fortschritt",
+            "SUFFIX= %"
+        ],
         "TIMER_RELATIVE_HOUR_TO_STOP": [
             "Stoppzeit Relativ (Stunden)",
             "SUFFIX= h"
@@ -2724,6 +2786,7 @@
             "Verbleibende Minuten",
             "SUFFIX= min"
         ],
+        "TIMER_REMAIN_TIME": "Restzeit",
         "TIMER_TOTAL_HOUR": [
             "Gesamtdauer (Stunden)",
             "SUFFIX= h"
@@ -2731,7 +2794,8 @@
         "TIMER_TOTAL_MINUTE": [
             "Gesamtdauer (Minuten)",
             "SUFFIX= min"
-        ]
+        ],
+        "TIMER_TOTAL_TIME": "Gesamtdauer"
     },
     "water_heater": {
         "ERROR_LAST": "Letzter Fehler",

@@ -292,6 +292,7 @@ final class Kernel
             3 => ['ICON', 'COLOR', 'PERCENTAGE', 'PREFIX', 'SUFFIX', 'USAGE_TYPE', 'MULTILINE', 'OPTIONS'],
         ],
         '{60AE6B26-B3E2-BDB1-A3A1-BE232940664B}' => [0 => ['USE_ICON_FALSE', 'ICON_TRUE', 'ICON_FALSE', 'GLOW_COLOR', 'GLOW_INTENSITY', 'USAGE_TYPE']],
+        '{08A6AF76-394E-D354-48D5-BFC690488E4E}' => [1 => ['COUNTDOWN_TYPE', 'FORMAT', 'MILLISECONDS']], // duration on INTEGER, measured 01.12.2026
     ];
     private const VALUE_OPTION_KEYS = ['Value', 'Caption', 'IconActive', 'IconValue', 'ColorActive', 'ColorValue', 'ContentColorActive', 'ContentColorValue'];
 

@@ -288,6 +288,7 @@ class CapabilityEngine
             $this->getParser()
         );
         $builder->run($profile, $deviceType);
+        CapabilityDerivedTimes::add($this->caps, $this->getParser()->naming());
 
         // 3. Build final plan (existing logic)
         $plan = [];

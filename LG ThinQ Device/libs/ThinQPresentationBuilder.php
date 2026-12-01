@@ -15,6 +15,7 @@ class ThinQPresentationBuilder
     public const PRES_SWITCH    = '{60AE6B26-B3E2-BDB1-A3A1-BE232940664B}';
     private const PRES_SLIDER   = '{6B9CAEEC-5958-C223-30F7-BD36569FC57A}';
     private const PRES_BUTTONS  = '{52D9E126-D7D2-2CBB-5E62-4CF7BA7C5D82}';
+    private const PRES_DURATION = '{08A6AF76-394E-D354-48D5-BFC690488E4E}';
 
     /** @var callable */
     private $translateCallback;
@@ -123,6 +124,9 @@ class ThinQPresentationBuilder
                 }
             }
             if (!empty($options)) { $payload['OPTIONS'] = $options; }
+        } elseif ($kind === 'duration') {
+            // Seconds in the variable, shown as hours and minutes (the documented parameters only)
+            $payload = ['PRESENTATION' => self::PRES_DURATION, 'COUNTDOWN_TYPE' => 0, 'FORMAT' => 3, 'MILLISECONDS' => false];
         } elseif ($kind === 'value') {
             $payload['PRESENTATION'] = self::PRES_VALUE;
             if (isset($presentation['suffix'])) { $payload['SUFFIX'] = $this->t((string)$presentation['suffix']); }

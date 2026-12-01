@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/CapabilityDerivedTimes.php';
+
 /**
  * CapabilityVarManager
  *
@@ -26,6 +28,9 @@ class CapabilityVarManager
         $read = $cap['read'] ?? null;
         if (!is_array($read)) return null;
         $v = null;
+        if (isset($read['derived']) && is_array($read['derived'])) {
+            return CapabilityDerivedTimes::read($read['derived'], fn(array $part) => $this->readValue(['read' => $part], $flat));
+        }
         if (isset($read['array']) && is_array($read['array'])) {
             $cfg = $read['array'];
             $container = (string)($cfg['container'] ?? '');

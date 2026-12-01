@@ -121,6 +121,8 @@
             "Remaining Seconds": "Verbleibende Sekunden",
             "Total Hours": "Gesamtdauer (Stunden)",
             "Total Minutes": "Gesamtdauer (Minuten)",
+            "Total Time": "Gesamtdauer",
+            "Running Time": "Laufzeit",
             "Start Delay (Hours)": "Startzeit (Stunden)",
             "Start Delay (Minutes)": "Startzeit (Minuten)",
             "Stop Delay (Hours)": "Stoppzeit (Stunden)",

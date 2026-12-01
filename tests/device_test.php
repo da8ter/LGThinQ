@@ -23,8 +23,8 @@ check(isset($stored['property'], $stored['error'], $stored['notification']), 'ge
 check(json_decode((string)World::value($w, 'INFO'), true) === ['deviceId' => $wid, 'alias' => 'Washer'], 'INFO mit deviceId und Alias');
 check(IPS_GetName($w) === 'Washer', 'Instanzname folgt dem Alias');
 $expected = ['CYCLE_CYCLE_COUNT', 'ERROR_LAST', 'INFO', 'LASTUPDATE', 'OPERATION_WASHER_OPERATION_MODE', 'PUSH_LAST',
-    'REMOTE_CONTROL_ENABLE_REMOTE_CONTROL_ENABLED', 'RUN_STATE_CURRENT_STATE', 'STATUS', 'TIMER_RELATIVE_HOUR_TO_START',
-    'TIMER_RELATIVE_MINUTE_TO_START', 'TIMER_REMAIN_HOUR', 'TIMER_REMAIN_MINUTE', 'TIMER_TOTAL_HOUR', 'TIMER_TOTAL_MINUTE'];
+    'REMOTE_CONTROL_ENABLE_REMOTE_CONTROL_ENABLED', 'RUN_STATE_CURRENT_STATE', 'STATUS', 'TIMER_PROGRESS', 'TIMER_RELATIVE_HOUR_TO_START',
+    'TIMER_RELATIVE_MINUTE_TO_START', 'TIMER_REMAIN_HOUR', 'TIMER_REMAIN_MINUTE', 'TIMER_REMAIN_TIME', 'TIMER_TOTAL_HOUR', 'TIMER_TOTAL_MINUTE', 'TIMER_TOTAL_TIME'];
 check(World::idents($w) === $expected, 'Variablen: ' . implode(', ', World::idents($w)));
 check(World::value($w, 'RUN_STATE_CURRENT_STATE') === 'INITIAL' && World::value($w, 'REMOTE_CONTROL_ENABLE_REMOTE_CONTROL_ENABLED') === true, 'Startwerte aus GET state');
 check(World::variable($w, 'RUN_STATE_CURRENT_STATE')['name'] === 'Betriebszustand', 'Variablenname übersetzt: ' . World::variable($w, 'RUN_STATE_CURRENT_STATE')['name']);
@@ -60,6 +60,24 @@ World::flushMqtt();
 check(World::value($w, 'RUN_STATE_CURRENT_STATE') === 'RUNNING', 'report als Zonenliste: Wert übernommen');
 check(World::value($w, 'LASTUPDATE') === Kernel::now(), 'LASTUPDATE bekommt die Push-Zeit');
 check(json_decode((string)World::attr($w, 'LastStatus'), true)['runState']['currentState'] === 'RUNNING', 'LastStatus fortgeschrieben');
+
+section('Restzeit, Gesamtdauer und Fortschritt (aus Stunden und Minuten)');
+World::quiet();
+World::$cloud->deviceReports($wid, [['location' => ['locationName' => 'MAIN'], 'timer' => ['remainHour' => 1, 'remainMinute' => 5, 'totalHour' => 2, 'totalMinute' => 10]]]);
+Kernel::advance(30);
+World::flushMqtt();
+check(World::value($w, 'TIMER_REMAIN_TIME') === 3900 && World::value($w, 'TIMER_TOTAL_TIME') === 7800, 'Restzeit 1 h 5 min = 3900 s, Gesamtdauer 2 h 10 min = 7800 s');
+check(World::value($w, 'TIMER_PROGRESS') === 50, 'Fortschritt 50 % aus Rest- und Gesamtdauer: ' . json_encode(World::value($w, 'TIMER_PROGRESS')));
+check(World::value($w, 'TIMER_REMAIN_HOUR') == 1 && World::value($w, 'TIMER_REMAIN_MINUTE') == 5, 'Stunden- und Minuten-Variable bleiben erhalten');
+$p = $pres($w, 'TIMER_REMAIN_TIME');
+check(($p['PRESENTATION'] ?? '') === VARIABLE_PRESENTATION_DURATION && ($p['FORMAT'] ?? null) === 3 && ($p['COUNTDOWN_TYPE'] ?? null) === 0,
+    'Restzeit als Dauer in Stunden und Minuten: ' . json_encode($p));
+check(World::variable($w, 'TIMER_REMAIN_TIME')['name'] === 'Restzeit' && World::variable($w, 'TIMER_PROGRESS')['name'] === 'Fortschritt', 'Namen übersetzt');
+check(World::variable($w, 'TIMER_REMAIN_TIME')['action'] === 0 && World::variable($w, 'TIMER_PROGRESS')['action'] === 0, 'abgeleitete Variablen haben keine Aktion');
+World::$cloud->deviceReports($wid, [['location' => ['locationName' => 'MAIN'], 'timer' => ['remainHour' => 0, 'remainMinute' => 0, 'totalHour' => 0, 'totalMinute' => 0]]]);
+Kernel::advance(30);
+World::flushMqtt();
+check(World::value($w, 'TIMER_PROGRESS') === 0 && World::value($w, 'TIMER_REMAIN_TIME') === 0, 'ohne Programm: Fortschritt 0 %, keine Division durch null');
 
 section('Leere Antwort und Ablehnung');
 World::$cloud->fail('GET devices/{id}/state', 200, '{"messageId":"m","timestamp":"t","response":{}}');
@@ -170,7 +188,7 @@ World::$cloud->fail('GET devices/{id}/profile', 503, '', -1); // the heal must n
 World::$cloud->deviceReports($wid, [['location' => ['locationName' => 'MAIN'], 'runState' => ['currentState' => 'RINSING']]]);
 World::flushMqtt();
 World::$cloud->faults = [];
-check(count(World::idents($w)) === 15 && World::value($w, 'RUN_STATE_CURRENT_STATE') === 'RINSING', 'Push stellt die Variablen aus dem gespeicherten Profil wieder her, auch wenn GET profile scheitert');
+check(count(World::idents($w)) === 18 && World::value($w, 'RUN_STATE_CURRENT_STATE') === 'RINSING', 'Push stellt die Variablen aus dem gespeicherten Profil wieder her, auch wenn GET profile scheitert');
 
 section('Aufräumen');
 World::start();
@@ -182,7 +200,7 @@ IPS_SetName($stray, 'Alt');
 $preview = LGTQD_UICleanupPreview($w);
 check(str_contains($preview, 'ALTE_VARIABLE') && str_contains($preview, 'Summe: 1'), 'Vorschau nennt nur die unbekannte Variable');
 check(str_contains(LGTQD_CleanupVariables($w, false), 'deleted=0') && IPS_VariableExists($stray), 'CleanupVariables(false) löscht nichts');
-check(str_contains(LGTQD_CleanupVariables($w, true), 'deleted=1') && !IPS_VariableExists($stray) && count(World::idents($w)) === 15, 'CleanupVariables(true) löscht nur sie');
+check(str_contains(LGTQD_CleanupVariables($w, true), 'deleted=1') && !IPS_VariableExists($stray) && count(World::idents($w)) === 18, 'CleanupVariables(true) löscht nur sie');
 
 section('Darstellungen neu anwenden');
 Kernel::$variables[World::varId($w, 'TIMER_RELATIVE_HOUR_TO_START')]['presentation'] = ['PRESENTATION' => VARIABLE_PRESENTATION_VALUE_PRESENTATION];

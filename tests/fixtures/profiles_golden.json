@@ -270,8 +270,8 @@
         ]
     },
     "dish_washer": {
-        "variablen": 17,
-        "gelesen": 14,
+        "variablen": 20,
+        "gelesen": 17,
         "warnungen": 0,
         "fehler": 0,
         "idents": [
@@ -286,12 +286,15 @@
             "PREFERENCE_SOFTENING_LEVEL",
             "PUSH_LAST",
             "RUN_STATE_CURRENT_STATE",
+            "TIMER_PROGRESS",
             "TIMER_RELATIVE_HOUR_TO_START",
             "TIMER_RELATIVE_MINUTE_TO_START",
             "TIMER_REMAIN_HOUR",
             "TIMER_REMAIN_MINUTE",
+            "TIMER_REMAIN_TIME",
             "TIMER_TOTAL_HOUR",
-            "TIMER_TOTAL_MINUTE"
+            "TIMER_TOTAL_MINUTE",
+            "TIMER_TOTAL_TIME"
         ],
         "befehle": [
             "Dish Washer - Run mode => LG-Beispiel passt nicht zum eigenen Profil (Ressource operation nicht im Profil)"
@@ -340,8 +343,8 @@
         ]
     },
     "dryer": {
-        "variablen": 11,
-        "gelesen": 8,
+        "variablen": 14,
+        "gelesen": 11,
         "warnungen": 0,
         "fehler": 0,
         "idents": [
@@ -350,12 +353,15 @@
             "PUSH_LAST",
             "REMOTE_CONTROL_ENABLE_REMOTE_CONTROL_ENABLED",
             "RUN_STATE_CURRENT_STATE",
+            "TIMER_PROGRESS",
             "TIMER_RELATIVE_HOUR_TO_STOP",
             "TIMER_RELATIVE_MINUTE_TO_STOP",
             "TIMER_REMAIN_HOUR",
             "TIMER_REMAIN_MINUTE",
+            "TIMER_REMAIN_TIME",
             "TIMER_TOTAL_HOUR",
-            "TIMER_TOTAL_MINUTE"
+            "TIMER_TOTAL_MINUTE",
+            "TIMER_TOTAL_TIME"
         ],
         "befehle": [
             "Dryer - Start drying => gleich"
@@ -426,8 +432,8 @@
         ]
     },
     "hood": {
-        "variablen": 7,
-        "gelesen": 5,
+        "variablen": 8,
+        "gelesen": 6,
         "warnungen": 0,
         "fehler": 0,
         "idents": [
@@ -437,6 +443,7 @@
             "PUSH_LAST",
             "TIMER_REMAIN_MINUTE",
             "TIMER_REMAIN_SECOND",
+            "TIMER_REMAIN_TIME",
             "VENTILATION_FAN_SPEED"
         ],
         "befehle": [
@@ -564,8 +571,8 @@
         ]
     },
     "main_washcombo": {
-        "variablen": 12,
-        "gelesen": 9,
+        "variablen": 15,
+        "gelesen": 12,
         "warnungen": 0,
         "fehler": 0,
         "idents": [
@@ -575,20 +582,23 @@
             "PUSH_LAST",
             "REMOTE_CONTROL_ENABLE_REMOTE_CONTROL_ENABLED",
             "RUN_STATE_CURRENT_STATE",
+            "TIMER_PROGRESS",
             "TIMER_RELATIVE_HOUR_TO_STOP",
             "TIMER_RELATIVE_MINUTE_TO_STOP",
             "TIMER_REMAIN_HOUR",
             "TIMER_REMAIN_MINUTE",
+            "TIMER_REMAIN_TIME",
             "TIMER_TOTAL_HOUR",
-            "TIMER_TOTAL_MINUTE"
+            "TIMER_TOTAL_MINUTE",
+            "TIMER_TOTAL_TIME"
         ],
         "befehle": [
             "Main WashCombo - Operation => gleich"
         ]
     },
     "microwave_oven": {
-        "variablen": 7,
-        "gelesen": 5,
+        "variablen": 8,
+        "gelesen": 6,
         "warnungen": 0,
         "fehler": 0,
         "idents": [
@@ -598,6 +608,7 @@
             "RUN_STATE_CURRENT_STATE",
             "TIMER_REMAIN_MINUTE",
             "TIMER_REMAIN_SECOND",
+            "TIMER_REMAIN_TIME",
             "VENTILATION_FAN_SPEED"
         ],
         "befehle": [
@@ -605,8 +616,8 @@
         ]
     },
     "mini_washcombo": {
-        "variablen": 12,
-        "gelesen": 9,
+        "variablen": 15,
+        "gelesen": 12,
         "warnungen": 0,
         "fehler": 0,
         "idents": [
@@ -616,12 +627,15 @@
             "PUSH_LAST",
             "REMOTE_CONTROL_ENABLE_REMOTE_CONTROL_ENABLED",
             "RUN_STATE_CURRENT_STATE",
+            "TIMER_PROGRESS",
             "TIMER_RELATIVE_HOUR_TO_STOP",
             "TIMER_RELATIVE_MINUTE_TO_STOP",
             "TIMER_REMAIN_HOUR",
             "TIMER_REMAIN_MINUTE",
+            "TIMER_REMAIN_TIME",
             "TIMER_TOTAL_HOUR",
-            "TIMER_TOTAL_MINUTE"
+            "TIMER_TOTAL_MINUTE",
+            "TIMER_TOTAL_TIME"
         ],
         "befehle": [
             "Mini WashCombo - Operation => gleich"
@@ -654,7 +668,7 @@
         "befehle": []
     },
     "oven": {
-        "variablen": 9,
+        "variablen": 10,
         "gelesen": 0,
         "warnungen": 0,
         "fehler": 0,
@@ -667,7 +681,8 @@
             "TEMPERATURE_TARGET_TEMPERATURE",
             "TIMER_REMAIN_HOUR",
             "TIMER_REMAIN_MINUTE",
-            "TIMER_REMAIN_SECOND"
+            "TIMER_REMAIN_SECOND",
+            "TIMER_REMAIN_TIME"
         ],
         "befehle": [
             "Oven - Operation => LG-Beispiel passt nicht zum eigenen Profil (Zone LOWER nicht im Profil)"
@@ -789,7 +804,7 @@
         ]
     },
     "robot_cleaner": {
-        "variablen": 11,
+        "variablen": 12,
         "gelesen": 3,
         "warnungen": 0,
         "fehler": 0,
@@ -804,7 +819,8 @@
             "TIMER_ABSOLUTE_HOUR_TO_START",
             "TIMER_ABSOLUTE_MINUTE_TO_START",
             "TIMER_RUNNING_HOUR",
-            "TIMER_RUNNING_MINUTE"
+            "TIMER_RUNNING_MINUTE",
+            "TIMER_RUNNING_TIME"
         ],
         "befehle": [
             "Robot Cleaner - Run mode => gleich"
@@ -901,8 +917,8 @@
         "befehle": []
     },
     "styler": {
-        "variablen": 11,
-        "gelesen": 8,
+        "variablen": 14,
+        "gelesen": 11,
         "warnungen": 0,
         "fehler": 0,
         "idents": [
@@ -911,12 +927,15 @@
             "PUSH_LAST",
             "REMOTE_CONTROL_ENABLE_REMOTE_CONTROL_ENABLED",
             "RUN_STATE_CURRENT_STATE",
+            "TIMER_PROGRESS",
             "TIMER_RELATIVE_HOUR_TO_STOP",
             "TIMER_RELATIVE_MINUTE_TO_STOP",
             "TIMER_REMAIN_HOUR",
             "TIMER_REMAIN_MINUTE",
+            "TIMER_REMAIN_TIME",
             "TIMER_TOTAL_HOUR",
-            "TIMER_TOTAL_MINUTE"
+            "TIMER_TOTAL_MINUTE",
+            "TIMER_TOTAL_TIME"
         ],
         "befehle": [
             "Styler - Run mode => gleich"
@@ -1076,8 +1095,8 @@
         ]
     },
     "washer": {
-        "variablen": 12,
-        "gelesen": 7,
+        "variablen": 15,
+        "gelesen": 10,
         "warnungen": 0,
         "fehler": 0,
         "idents": [
@@ -1087,50 +1106,59 @@
             "PUSH_LAST",
             "REMOTE_CONTROL_ENABLE_REMOTE_CONTROL_ENABLED",
             "RUN_STATE_CURRENT_STATE",
+            "TIMER_PROGRESS",
             "TIMER_RELATIVE_HOUR_TO_START",
             "TIMER_RELATIVE_MINUTE_TO_START",
             "TIMER_REMAIN_HOUR",
             "TIMER_REMAIN_MINUTE",
+            "TIMER_REMAIN_TIME",
             "TIMER_TOTAL_HOUR",
-            "TIMER_TOTAL_MINUTE"
+            "TIMER_TOTAL_MINUTE",
+            "TIMER_TOTAL_TIME"
         ],
         "befehle": [
             "Washer - Start washing => gleich"
         ]
     },
     "washtower": {
-        "variablen": 19,
-        "gelesen": 15,
+        "variablen": 25,
+        "gelesen": 21,
         "warnungen": 0,
         "fehler": 0,
         "idents": [
             "DRYER_OPERATION_DRYER_OPERATION_MODE",
             "DRYER_REMOTE_CONTROL_ENABLE_REMOTE_CONTROL_ENABLED",
             "DRYER_RUN_STATE_CURRENT_STATE",
+            "DRYER_TIMER_PROGRESS",
             "DRYER_TIMER_REMAIN_HOUR",
             "DRYER_TIMER_REMAIN_MINUTE",
+            "DRYER_TIMER_REMAIN_TIME",
             "DRYER_TIMER_TOTAL_HOUR",
             "DRYER_TIMER_TOTAL_MINUTE",
+            "DRYER_TIMER_TOTAL_TIME",
             "ERROR_LAST",
             "PUSH_LAST",
             "WASHER_CYCLE_CYCLE_COUNT",
             "WASHER_OPERATION_WASHER_OPERATION_MODE",
             "WASHER_REMOTE_CONTROL_ENABLE_REMOTE_CONTROL_ENABLED",
             "WASHER_RUN_STATE_CURRENT_STATE",
+            "WASHER_TIMER_PROGRESS",
             "WASHER_TIMER_RELATIVE_HOUR_TO_START",
             "WASHER_TIMER_RELATIVE_MINUTE_TO_START",
             "WASHER_TIMER_REMAIN_HOUR",
             "WASHER_TIMER_REMAIN_MINUTE",
+            "WASHER_TIMER_REMAIN_TIME",
             "WASHER_TIMER_TOTAL_HOUR",
-            "WASHER_TIMER_TOTAL_MINUTE"
+            "WASHER_TIMER_TOTAL_MINUTE",
+            "WASHER_TIMER_TOTAL_TIME"
         ],
         "befehle": [
             "WashTower - Start drying => gleich"
         ]
     },
     "washtower_dryer": {
-        "variablen": 11,
-        "gelesen": 8,
+        "variablen": 14,
+        "gelesen": 11,
         "warnungen": 0,
         "fehler": 0,
         "idents": [
@@ -1139,20 +1167,23 @@
             "PUSH_LAST",
             "REMOTE_CONTROL_ENABLE_REMOTE_CONTROL_ENABLED",
             "RUN_STATE_CURRENT_STATE",
+            "TIMER_PROGRESS",
             "TIMER_RELATIVE_HOUR_TO_STOP",
             "TIMER_RELATIVE_MINUTE_TO_STOP",
             "TIMER_REMAIN_HOUR",
             "TIMER_REMAIN_MINUTE",
+            "TIMER_REMAIN_TIME",
             "TIMER_TOTAL_HOUR",
-            "TIMER_TOTAL_MINUTE"
+            "TIMER_TOTAL_MINUTE",
+            "TIMER_TOTAL_TIME"
         ],
         "befehle": [
             "WashTower Dryer - Power OFF => gleich"
         ]
     },
     "washtower_washer": {
-        "variablen": 12,
-        "gelesen": 9,
+        "variablen": 15,
+        "gelesen": 12,
         "warnungen": 0,
         "fehler": 0,
         "idents": [
@@ -1162,12 +1193,15 @@
             "PUSH_LAST",
             "REMOTE_CONTROL_ENABLE_REMOTE_CONTROL_ENABLED",
             "RUN_STATE_CURRENT_STATE",
+            "TIMER_PROGRESS",
             "TIMER_RELATIVE_HOUR_TO_STOP",
             "TIMER_RELATIVE_MINUTE_TO_STOP",
             "TIMER_REMAIN_HOUR",
             "TIMER_REMAIN_MINUTE",
+            "TIMER_REMAIN_TIME",
             "TIMER_TOTAL_HOUR",
-            "TIMER_TOTAL_MINUTE"
+            "TIMER_TOTAL_MINUTE",
+            "TIMER_TOTAL_TIME"
         ],
         "befehle": [
             "WashTower (Washer) - Start washing => gleich"

@@ -11,6 +11,7 @@ Das Modul `LG ThinQ Device` repräsentiert ein einzelnes LG ThinQ Gerät in IP�
 ## Funktionsumfang
 - Automatisches Anlegen/Anpassen von Variablen je nach Gerätemodell und -profil, bei Geräten mit Zonen, Kanälen, Fächern oder Teilgeräten (WashTower) je Zone, Kanal, Fach bzw. Teilgerät.
 - Variablennamen in der Sprache von Symcon (Deutsch oder Englisch).
+- Rest-, Gesamt- und Laufzeiten, die LG in Stunden und Minuten aufteilt, zusätzlich als eine Variable mit der Darstellung Dauer („Restzeit“, „Gesamtdauer“, „Laufzeit“), dazu „Fortschritt“ in %, wenn Rest- und Gesamtdauer gemeldet werden. Die Stunden- und Minuten-Variablen bleiben erhalten.
 - Ist die Bridge beim Anlegen noch nicht bereit, wiederholt das Gerät die Einrichtung selbständig, bis Profil und Gerätetyp vorliegen.
 - Interne Abbildung von Lese-/Schreibpfaden aus dem Gerätestatus/‑profil (z. B. zusammengesetzte Werte wie Minuten ↔ Stunden/Minuten).
 - Anwendung von Präsentationen (z. B. Slider mit MIN/MAX/STEP, Umschalter, Tastenleisten).
