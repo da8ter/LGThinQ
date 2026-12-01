@@ -8,11 +8,11 @@ Folgende Module beinhaltet das LG ThinQ Repository:
 
 ## Zweck dieses Moduls
 
-Dieses Repository integriert LG ThinQ Geräte in IP-Symcon. Es stellt eine sichere Cloud-Anbindung über einen Personal Access Token (PAT) her, synchronisiert Gerätezustände, abonniert Ereignisse (Push/Event/MQTT) und ermöglicht die Steuerung einzelner Geräte über sauber modellierte Fähigkeiten (Capabilities). Ziel ist eine robuste, automatisch aktualisierte und benutzerfreundliche Abbildung der LG-Geräte in IP-Symcon.
+Dieses Repository integriert LG ThinQ Geräte in Symcon. Es stellt eine sichere Cloud-Anbindung über einen Personal Access Token (PAT) her, synchronisiert Gerätezustände, abonniert Ereignisse (Push/Event/MQTT) und ermöglicht die Steuerung einzelner Geräte über sauber modellierte Fähigkeiten (Capabilities). Ziel ist eine robuste, automatisch aktualisierte und benutzerfreundliche Abbildung der LG-Geräte in Symcon.
 
 ## Voraussetzungen
 
-- IP-Symcon **8.1** oder höher
+- Symcon **8.1** oder höher
 - PHP mit OpenSSL-Erweiterung (für die MQTT-Zertifikate)
 - LG ThinQ Personal Access Token (PAT) – erstellen unter https://connect-pat.lgthinq.com
 
@@ -31,7 +31,7 @@ Dieses Repository integriert LG ThinQ Geräte in IP-Symcon. Es stellt eine siche
 - Vereinfacht die Erst-Inbetriebnahme und das Anlegen mehrerer Geräte.
 
 ### LG ThinQ Device (`LG ThinQ Device/`)
-- Repräsentiert ein einzelnes LG ThinQ Gerät in IP-Symcon.
+- Repräsentiert ein einzelnes LG ThinQ Gerät in Symcon.
 - **Auto-Discovery**: Erkennt automatisch verfügbare Eigenschaften aus dem Geräteprofil.
 - Erstellt Variablen und Aktionen anhand von Capability-Definitionen und Auto-Discovery.
 - Wendet moderne Präsentationen (Switch/Slider/Buttons/Enumeration) auf Variablen an.
