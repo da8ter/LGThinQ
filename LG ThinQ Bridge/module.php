@@ -158,7 +158,8 @@ class LGThinQBridge extends IPSModuleStrict
         return '';
     }
 
-    public function TestConnection(): void
+    /** Returns the result for the form (`echo LGTQ_TestConnection($id);`); an echo in here would show up as a warning. */
+    public function TestConnection(): string
     {
         $this->ensureBooted();
         try {
@@ -166,12 +167,12 @@ class LGThinQBridge extends IPSModuleStrict
             $count = count($devices);
             $this->NotifyUser($this->t('Connection OK. Devices') . ': ' . $count);
             $this->SetStatus(102);
-            echo $this->t('Connection OK. Devices') . ': ' . $count;
+            return $this->t('Connection OK. Devices') . ': ' . $count;
         } catch (Throwable $e) {
             $this->SetStatus(104);
             $this->SendDebug('TestConnection', $e->getMessage(), 0);
             $this->NotifyUser($this->t('Connection failed') . ': ' . $e->getMessage());
-            echo $this->t('Connection failed') . ': ' . $e->getMessage();
+            return $this->t('Connection failed') . ': ' . $e->getMessage();
         }
     }
 
@@ -480,7 +481,7 @@ class LGThinQBridge extends IPSModuleStrict
         }
     }
     // --- UI: One-click MQTT setup (create certs, MQTT Client, Client Socket) ---
-    public function UISetupMqttConnection(): void
+    public function UISetupMqttConnection(): string
     {
         $this->ensureBooted();
         try {
@@ -489,10 +490,10 @@ class LGThinQBridge extends IPSModuleStrict
             // Subscriptions belong to a client ID: renew them under the one just set up.
             $this->bootServices();
             $this->subscriptions->subscribeDevicesOfBridge();
-            echo rtrim($this->t('Done'), '.') . ".\n" . 'Client Socket ID: ' . $result['ioId'] . "\n" . 'MQTT Client ID:   ' . $result['mqttId'] . "\n";
             $this->NotifyUser($this->t('MQTT connection configured') . ' (ClientID=' . $result['clientId'] . ', Host=' . $result['host'] . ':' . $result['port'] . ').');
+            return rtrim($this->t('Done'), '.') . ".\n" . 'Client Socket ID: ' . $result['ioId'] . "\n" . 'MQTT Client ID:   ' . $result['mqttId'] . "\n";
         } catch (Throwable $e) {
-            echo $this->t('Error') . ': ' . $e->getMessage();
+            return $this->t('Error') . ': ' . $e->getMessage();
         }
     }
 }

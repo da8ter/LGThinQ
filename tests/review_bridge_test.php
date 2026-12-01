@@ -109,8 +109,8 @@ check(World::value($w, 'RUN_STATE_CURRENT_STATE') === 'END', 'Statusdaten, die e
 section('F14 MQTT-Einrichtung (behoben)');
 World::start();
 ob_start();
-LGTQ_UISetupMqttConnection(World::$bridge);
-$out = trim((string)ob_get_clean());
+$out = trim(LGTQ_UISetupMqttConnection(World::$bridge));
+check((string)ob_get_clean() === '', 'MQTT-Einrichtung gibt das Ergebnis zurück statt es auszugeben');
 check(preg_match('/Error|Fehler|Call to/', $out) === 0 && str_starts_with($out, 'Fertig.') && !str_starts_with($out, 'Fertig..'), 'Einrichtung endet mit "Fertig." und ohne Fehlermeldung');
 check(World::logLines('/MQTT-Verbindung eingerichtet \(ClientID=/') !== [], 'Abschlussmeldung steht im Meldungsprotokoll');
 

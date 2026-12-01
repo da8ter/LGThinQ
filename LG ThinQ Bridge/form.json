@@ -21,8 +21,8 @@
 
     ],
     "actions": [
-        { "type": "Button", "caption": "Set up MQTT connection", "onClick": "LGTQ_UISetupMqttConnection($id);" },
-        { "type": "Button", "caption": "Test connection", "onClick": "LGTQ_TestConnection($id);" },
+        { "type": "Button", "caption": "Set up MQTT connection", "onClick": "echo LGTQ_UISetupMqttConnection($id);" },
+        { "type": "Button", "caption": "Test connection", "onClick": "echo LGTQ_TestConnection($id);" },
         { "type": "Button", "caption": "Sync devices", "onClick": "LGTQ_SyncDevices($id);" },
         { "type": "Button", "caption": "Update now", "onClick": "LGTQ_Update($id);" },
         { "type": "Button", "caption": "Subscribe all known devices", "onClick": "LGTQ_SubscribeAll($id);" },
