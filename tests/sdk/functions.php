@@ -21,6 +21,8 @@ function IPS_LogMessage(string $Sender, string $Message): bool
     return true;
 }
 
+function IPS_SendDebug(int $SenderID, string $Message, string $Data, int $Format): bool { return true; }
+
 // ------------------------------------------------------------------ objects
 
 function objectOrWarn(int $ID): ?array

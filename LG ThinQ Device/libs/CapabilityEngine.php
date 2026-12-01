@@ -113,7 +113,7 @@ class CapabilityEngine
     private function dbg(string $message): void
     {
         if ($this->debugEnabled()) {
-            @IPS_LogMessage('CapabilityEngine', $message);
+            @IPS_SendDebug($this->instanceId, 'CapabilityEngine', $message, 0);
         }
     }
 
