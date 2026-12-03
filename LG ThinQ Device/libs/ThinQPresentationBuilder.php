@@ -8,6 +8,10 @@ declare(strict_types=1);
  * Extracted from LG ThinQ Device/module.php.
  * Builds and applies the presentation of a variable for the kinds the parser produces:
  * switch, slider, buttons and value.
+ *
+ * No foreach by reference over the payload: it leaves the iterated entry (OPTIONS, INTERVALS) a
+ * PHP reference, and Symcon rejects a presentation that holds one ("Cannot auto-convert value
+ * for parameter Presentation (Type is not supported)", reported under 9.1).
  */
 class ThinQPresentationBuilder
 {
@@ -193,7 +197,7 @@ class ThinQPresentationBuilder
                 }
             }
             if (isset($payload['OPTIONS']) && is_array($payload['OPTIONS'])) {
-                foreach ($payload['OPTIONS'] as &$op) {
+                $payload['OPTIONS'] = array_map(static function (mixed $op): array {
                     if (!is_array($op)) { $op = []; }
                     if (!array_key_exists('Value', $op)) { $op['Value'] = ''; }
                     if (!array_key_exists('Caption', $op)) { $op['Caption'] = ''; }
@@ -204,8 +208,8 @@ class ThinQPresentationBuilder
                     if (!array_key_exists('ContentColorActive', $op)) { $op['ContentColorActive'] = false; }
                     if (!array_key_exists('ContentColorValue', $op)) { $op['ContentColorValue'] = -1; }
                     unset($op['Color'], $op['ColorDisplay']);
-                }
-                unset($op);
+                    return $op;
+                }, $payload['OPTIONS']);
             }
         }
 
@@ -256,16 +260,14 @@ class ThinQPresentationBuilder
     {
         if (isset($payload['SUFFIX'])) { $payload['SUFFIX'] = $this->t((string)$payload['SUFFIX']); }
         if (isset($payload['OPTIONS']) && is_array($payload['OPTIONS'])) {
-            foreach ($payload['OPTIONS'] as &$option) {
-                if (isset($option['Caption'])) { $option['Caption'] = $this->t((string)$option['Caption']); }
+            foreach ($payload['OPTIONS'] as $i => $option) {
+                if (isset($option['Caption'])) { $payload['OPTIONS'][$i]['Caption'] = $this->t((string)$option['Caption']); }
             }
-            unset($option);
         }
         if (isset($payload['INTERVALS']) && is_array($payload['INTERVALS'])) {
-            foreach ($payload['INTERVALS'] as &$interval) {
-                if (isset($interval['ConstantValue'])) { $interval['ConstantValue'] = $this->t((string)$interval['ConstantValue']); }
+            foreach ($payload['INTERVALS'] as $i => $interval) {
+                if (isset($interval['ConstantValue'])) { $payload['INTERVALS'][$i]['ConstantValue'] = $this->t((string)$interval['ConstantValue']); }
             }
-            unset($interval);
         }
         return $payload;
     }

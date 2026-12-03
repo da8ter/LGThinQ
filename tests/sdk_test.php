@@ -102,6 +102,13 @@ check(Kernel::$variables[$vid]['type'] === VARIABLETYPE_FLOAT && (Kernel::$varia
 check(RequestAction($vid, 21.5) === true && GetValue($vid) === 21.5 && SP_Count($id) === 2, 'RequestAction und Attribut über die typisierten Methoden');
 Kernel::$warnings = [];
 check(SetValueFloat($vid, 3.0) === false && GetValue($vid) === 21.5 && World::warningsLike('/read-only/') !== [], 'ein Skript kann die Variable eines Strict-Moduls nicht schreiben (SetValue*), nur das Modul selbst');
+$left = ['PRESENTATION' => VARIABLE_PRESENTATION_VALUE_PRESENTATION, 'OPTIONS' => [['Caption' => 'a']]];
+foreach ($left['OPTIONS'] as &$option) {
+}
+unset($option);
+$left['OPTIONS'] = (string)json_encode($left['OPTIONS']);
+check(!presentationWithoutReference($left) && presentationWithoutReference(['PRESENTATION' => VARIABLE_PRESENTATION_VALUE_PRESENTATION, 'OPTIONS' => '[]']),
+    'eine Darstellung mit PHP-Referenz (Rest eines foreach per Referenz) scheitert wie in Symcon');
 check(function_exists('SP_Count') && !function_exists('SP_GetReferenceList') && !function_exists('SP_Translate'), 'exportiert werden nur die Methoden des Moduls');
 $error = '';
 try {

@@ -193,6 +193,22 @@ function IPS_SetVariableCustomAction(int $VariableID, int $ScriptID): bool
     return true;
 }
 
+/**
+ * Symcon converts the values of a presentation array without resolving PHP references: a value a
+ * foreach by reference left behind fails the call (reported under 9.1). ReflectionReference does
+ * not see such a reference of refcount 1, debug_zval_dump does.
+ */
+function presentationWithoutReference(array $presentation): bool
+{
+    ob_start();
+    debug_zval_dump($presentation);
+    if (!str_contains((string)ob_get_clean(), 'reference refcount')) {
+        return true;
+    }
+    Kernel::warn('Cannot auto-convert value for parameter Presentation (Type is not supported)');
+    return false;
+}
+
 /** The variables of a Module Strict instance are read-only for SetValue*; the module writes them with $this->SetValue (SymconStubs since 17.10.2026, reported under 9.1). */
 function scriptSetValue(int $VariableID, mixed $Value, ?int $Type): bool
 {
