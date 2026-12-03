@@ -33,7 +33,7 @@ class StrictProbe extends IPSModuleStrict
 
     public function RequestAction(string $Ident, mixed $Value): void
     {
-        SetValueFloat($this->GetIDForIdent($Ident), (float)$Value);
+        $this->SetValue($Ident, (float)$Value);
         $this->Count();
     }
 
@@ -100,6 +100,8 @@ $vid = IPS_GetObjectIDByIdent('VALUE', $id);
 check(Kernel::$instances[$id]['status'] === IS_ACTIVE && Kernel::$instances[$id]['properties']['Name'] === 'probe', 'Anlegen: Create() und ApplyChanges() laufen, Eigenschaft mit Vorgabe');
 check(Kernel::$variables[$vid]['type'] === VARIABLETYPE_FLOAT && (Kernel::$variables[$vid]['presentation']['SUFFIX'] ?? '') === ' °C', 'MaintainVariable mit Darstellung');
 check(RequestAction($vid, 21.5) === true && GetValue($vid) === 21.5 && SP_Count($id) === 2, 'RequestAction und Attribut über die typisierten Methoden');
+Kernel::$warnings = [];
+check(SetValueFloat($vid, 3.0) === false && GetValue($vid) === 21.5 && World::warningsLike('/read-only/') !== [], 'ein Skript kann die Variable eines Strict-Moduls nicht schreiben (SetValue*), nur das Modul selbst');
 check(function_exists('SP_Count') && !function_exists('SP_GetReferenceList') && !function_exists('SP_Translate'), 'exportiert werden nur die Methoden des Moduls');
 $error = '';
 try {

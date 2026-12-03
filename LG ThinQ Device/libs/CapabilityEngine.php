@@ -49,7 +49,7 @@ class CapabilityEngine
     /** @var callable|null */
     private $maintainVariableCallback = null;
 
-    public function __construct(int $instanceId)
+    public function __construct(int $instanceId, private Closure $setValue)
     {
         $this->instanceId = $instanceId;
     }
@@ -67,7 +67,7 @@ class CapabilityEngine
      */
     private function getVarManager(): CapabilityVarManager
     {
-        return new CapabilityVarManager($this->flatProfile, $this->flatStatus);
+        return new CapabilityVarManager($this->flatProfile, $this->flatStatus, $this->setValue);
     }
 
     /**
@@ -407,7 +407,7 @@ class CapabilityEngine
                 if ($vid === 0) {
                     continue;
                 }
-                ThinQValue::write($vid, 0); // hours of some devices are FLOAT (number), others INTEGER
+                ThinQValue::write($vid, 0, $this->setValue); // hours of some devices are FLOAT (number), others INTEGER
                 $this->dbg(sprintf('resetDeactivatedTimers: %s → 0 (timer %s is UNSET)', $resetIdent, $ident));
             }
         }

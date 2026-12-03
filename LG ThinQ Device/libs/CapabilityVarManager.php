@@ -12,9 +12,11 @@ require_once __DIR__ . '/CapabilityDerivedTimes.php';
  */
 class CapabilityVarManager
 {
+    /** @param Closure $setValue the module's SetValue (ident, value), see ThinQValue::write */
     public function __construct(
         private array $flatProfile,
-        private array $flatStatus
+        private array $flatStatus,
+        private Closure $setValue
     ) {}
 
     /**
@@ -77,7 +79,7 @@ class CapabilityVarManager
     /** Writes a status value by the variable's actual type (ThinQValue::write). */
     public function setValueByType(int $vid, array $cap, $val): void
     {
-        ThinQValue::write($vid, $val);
+        ThinQValue::write($vid, $val, $this->setValue);
     }
 
     /** A value for a command, by the capability's type; numbers as ThinQValue::forCommand. */

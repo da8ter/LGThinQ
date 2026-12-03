@@ -17,7 +17,7 @@ class ThinQDeviceUtil
 
     public function setValueByVarType(string $ident, mixed $value): void
     {
-        ThinQValue::write((int)@IPS_GetObjectIDByIdent($ident, $this->ctx->instanceId), $value);
+        ThinQValue::write((int)@IPS_GetObjectIDByIdent($ident, $this->ctx->instanceId), $value, $this->ctx->setValue(...));
     }
 
     /**

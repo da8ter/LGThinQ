@@ -140,22 +140,19 @@ class ThinQEnergyManager
         $yesterdayWh = $this->fetchEnergyUsage($deviceId, $property, 'DAILY',
             $yesterday->format('Ymd'), $yesterday->format('Ymd'));
         if ($yesterdayWh !== null) {
-            $vid = ($this->getVarIdCallback)('ENERGY_YESTERDAY');
-            if ($vid > 0) { @SetValueFloat($vid, $yesterdayWh); }
+            $this->ctx->setValue('ENERGY_YESTERDAY', $yesterdayWh);
         }
 
         $thisMonthWh = $this->fetchEnergyUsage($deviceId, $property, 'MONTHLY',
             $today->format('Ym'), $today->format('Ym'));
         if ($thisMonthWh !== null) {
-            $vid = ($this->getVarIdCallback)('ENERGY_THIS_MONTH');
-            if ($vid > 0) { @SetValueFloat($vid, $thisMonthWh); }
+            $this->ctx->setValue('ENERGY_THIS_MONTH', $thisMonthWh);
         }
 
         $lastMonthWh = $this->fetchEnergyUsage($deviceId, $property, 'MONTHLY',
             $lastMonth->format('Ym'), $lastMonth->format('Ym'));
         if ($lastMonthWh !== null) {
-            $vid = ($this->getVarIdCallback)('ENERGY_LAST_MONTH');
-            if ($vid > 0) { @SetValueFloat($vid, $lastMonthWh); }
+            $this->ctx->setValue('ENERGY_LAST_MONTH', $lastMonthWh);
         }
 
         $this->ctx->debug('Energy', sprintf('Updated: yesterday=%.0f Wh, thisMonth=%.0f Wh, lastMonth=%.0f Wh',

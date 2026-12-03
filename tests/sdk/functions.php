@@ -193,11 +193,20 @@ function IPS_SetVariableCustomAction(int $VariableID, int $ScriptID): bool
     return true;
 }
 
-function SetValue(int $VariableID, mixed $Value): bool { return Kernel::setValue($VariableID, $Value, null); }
-function SetValueBoolean(int $VariableID, mixed $Value): bool { return Kernel::setValue($VariableID, $Value, VARIABLETYPE_BOOLEAN); }
-function SetValueInteger(int $VariableID, mixed $Value): bool { return Kernel::setValue($VariableID, $Value, VARIABLETYPE_INTEGER); }
-function SetValueFloat(int $VariableID, mixed $Value): bool { return Kernel::setValue($VariableID, $Value, VARIABLETYPE_FLOAT); }
-function SetValueString(int $VariableID, mixed $Value): bool { return Kernel::setValue($VariableID, $Value, VARIABLETYPE_STRING); }
+/** The variables of a Module Strict instance are read-only for SetValue*; the module writes them with $this->SetValue (SymconStubs since 17.10.2026, reported under 9.1). */
+function scriptSetValue(int $VariableID, mixed $Value, ?int $Type): bool
+{
+    if ((Kernel::$instances[Kernel::$objects[$VariableID]['parent'] ?? 0]['object'] ?? null) instanceof IPSModuleStrict) {
+        Kernel::warn('Variable is marked as read-only and cannot be changed');
+        return false;
+    }
+    return Kernel::setValue($VariableID, $Value, $Type);
+}
+function SetValue(int $VariableID, mixed $Value): bool { return scriptSetValue($VariableID, $Value, null); }
+function SetValueBoolean(int $VariableID, mixed $Value): bool { return scriptSetValue($VariableID, $Value, VARIABLETYPE_BOOLEAN); }
+function SetValueInteger(int $VariableID, mixed $Value): bool { return scriptSetValue($VariableID, $Value, VARIABLETYPE_INTEGER); }
+function SetValueFloat(int $VariableID, mixed $Value): bool { return scriptSetValue($VariableID, $Value, VARIABLETYPE_FLOAT); }
+function SetValueString(int $VariableID, mixed $Value): bool { return scriptSetValue($VariableID, $Value, VARIABLETYPE_STRING); }
 function GetValue(int $VariableID): mixed { return Kernel::getValue($VariableID, null); }
 function GetValueBoolean(int $VariableID): mixed { return Kernel::getValue($VariableID, VARIABLETYPE_BOOLEAN); }
 function GetValueInteger(int $VariableID): mixed { return Kernel::getValue($VariableID, VARIABLETYPE_INTEGER); }

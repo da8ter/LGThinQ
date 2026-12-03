@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /**
  * What the helper classes may do with their module: debug, translate, read properties and
- * attributes, write attributes and buffers, log, maintain variables, enable actions, set timers.
+ * attributes, write attributes and buffers, log, maintain and write variables, enable actions, set timers.
  * The module builds it from closures (ThinQModuleTrait::moduleContext()), so the helpers reach
  * the protected SDK methods without any public module method; Symcon would export each of those
  * as an LGTQ_/LGTQD_ script function.
@@ -22,6 +22,7 @@ final class ThinQModuleContext
         private Closure $setBuffer,
         private Closure $log,
         private Closure $maintainVariable,
+        private Closure $setValue,
         private Closure $enableAction,
         private Closure $disableAction,
         private Closure $setTimerInterval,
@@ -98,6 +99,15 @@ final class ThinQModuleContext
     public function maintainVariable(string $ident, string $name, int $type, string|array $presentation, int $position, bool $keep): bool
     {
         return (bool)($this->maintainVariable)($ident, $name, $type, $presentation, $position, $keep);
+    }
+
+    /**
+     * Writes the module's variable $ident through the module's SetValue: Symcon refuses SetValue* on
+     * the variables of a Module Strict instance. False, without a warning, when there is no such variable.
+     */
+    public function setValue(string $ident, mixed $value): bool
+    {
+        return @IPS_GetObjectIDByIdent($ident, $this->instanceId) !== false && (bool)($this->setValue)($ident, $value);
     }
 
     public function enableAction(string $ident): void

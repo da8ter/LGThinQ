@@ -54,9 +54,10 @@ final class ThinQValue
     /**
      * Writes $value according to the variable's actual type, only when it changes. An older
      * installation keeps its INTEGER variable where the profile now asks for FLOAT; that
-     * variable gets the rounded value instead of none.
+     * variable gets the rounded value instead of none. $setValue is the module's SetValue
+     * (ident, value): Symcon refuses SetValue* on the variables of a Module Strict instance.
      */
-    public static function write(int $vid, mixed $value): void
+    public static function write(int $vid, mixed $value, Closure $setValue): void
     {
         $type = self::typeOf($vid);
         if ($type === null || is_array($value)) {
@@ -67,12 +68,7 @@ final class ThinQValue
         if ($type === VARIABLETYPE_FLOAT ? (is_numeric($current) && abs((float)$current - $new) < 1e-9) : $current === $new) {
             return;
         }
-        match ($type) {
-            VARIABLETYPE_BOOLEAN => @SetValueBoolean($vid, (bool)$new),
-            VARIABLETYPE_INTEGER => @SetValueInteger($vid, (int)$new),
-            VARIABLETYPE_FLOAT => @SetValueFloat($vid, (float)$new),
-            default => @SetValueString($vid, (string)$new),
-        };
+        $setValue((string)IPS_GetObject($vid)['ObjectIdent'], $new);
     }
 
     /** A number for a command: whole numbers as int (LG gets 24, not 24.0), fractions as float. */

@@ -35,6 +35,7 @@ trait ThinQModuleTrait
             log: fn(string $message, int $type) => $this->LogMessage($message, $type),
             maintainVariable: fn(string $ident, string $name, int $type, string|array $presentation, int $position, bool $keep): bool
                 => (bool)$this->MaintainVariable($ident, $name, $type, $presentation, $position, $keep),
+            setValue: fn(string $ident, mixed $value): bool => $this->SetValue($ident, $value),
             enableAction: fn(string $ident) => $this->EnableAction($ident),
             disableAction: fn(string $ident) => $this->DisableAction($ident),
             setTimerInterval: fn(string $ident, int $milliseconds) => $this->SetTimerInterval($ident, $milliseconds),

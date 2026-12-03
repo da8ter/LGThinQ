@@ -90,7 +90,7 @@ final class ThinQControlGuard
     {
         $vid = (int)@IPS_GetObjectIDByIdent('ERROR_LAST', $this->ctx->instanceId);
         if ($vid > 0) {
-            ThinQValue::write($vid, $text);
+            ThinQValue::write($vid, $text, $this->ctx->setValue(...));
         }
     }
 

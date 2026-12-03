@@ -65,7 +65,7 @@ final class ThinQDeviceStatus
         }
         $encoded = (string)json_encode(ThinQShape::merge($state, $command), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         $this->ctx->writeAttributeString('LastStatus', $encoded);
-        @SetValueString($this->varId('STATUS'), $encoded);
+        $this->ctx->setValue('STATUS', $encoded);
     }
 
     /** A push notification (e.g. WASHING_IS_COMPLETE) is not device state: PUSH_LAST only. */
@@ -73,8 +73,8 @@ final class ThinQDeviceStatus
     {
         $code = trim($code);
         if ($code !== '' && $this->varId('PUSH_LAST') > 0) {
-            ThinQValue::write($this->varId('PUSH_LAST'), $code);
-            @SetValueInteger($this->varId('LASTUPDATE'), ThinQClock::now());
+            ThinQValue::write($this->varId('PUSH_LAST'), $code, $this->ctx->setValue(...));
+            $this->ctx->setValue('LASTUPDATE', ThinQClock::now());
         }
     }
 
@@ -168,8 +168,8 @@ final class ThinQDeviceStatus
     {
         $encoded = (string)json_encode($status, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         $this->ctx->writeAttributeString('LastStatus', $encoded);
-        @SetValueString($this->varId('STATUS'), $encoded);
-        @SetValueInteger($this->varId('LASTUPDATE'), ThinQClock::now());
+        $this->ctx->setValue('STATUS', $encoded);
+        $this->ctx->setValue('LASTUPDATE', ThinQClock::now());
     }
 
     /** @return array<int, string> "resource.property" keys of a report that neither the profile nor the remembered list knows */

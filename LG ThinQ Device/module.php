@@ -111,7 +111,7 @@ class LGThinQDevice extends IPSModuleStrict
 
         $info = ['deviceId' => $deviceId, 'alias' => $alias];
 
-        @SetValueString($this->getVarId('INFO'), json_encode($info, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+        $this->SetValue('INFO', (string)json_encode($info, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
 
 
         // Once the Bridge becomes active (e.g. its PAT is entered), an incomplete setup continues at once
@@ -384,7 +384,7 @@ class LGThinQDevice extends IPSModuleStrict
 
     private function getCapabilityEngine(): CapabilityEngine
     {
-        $engine = new CapabilityEngine($this->InstanceID);
+        $engine = new CapabilityEngine($this->InstanceID, $this->moduleContext()->setValue(...));
         
         // Set translation callback so CapabilityEngine can use Symcon's Translate()
         $engine->setTranslateCallback(function($text) {
