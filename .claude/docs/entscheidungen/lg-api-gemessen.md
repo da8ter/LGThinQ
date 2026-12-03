@@ -26,6 +26,6 @@ Was LGs ThinQ Connect API tatsächlich antwortet, soweit es den Code prägt. Die
 ## Offen
 
 - Ob die echte Profil-Antwort neben `property` auch `notification`/`error` enthält, ist unbekannt (nicht am Code prüfbar).
-- Die Konsolen-Meldung „Konnte Instanz nicht erstellen … nicht als Liste erstellt … keine gültige Verbindung“ beim Anlegen aus dem Konfigurator kam aus 0.1.7: Dort hatte der Konfigurator keine Elterninstanz (Bridge über die Property `GatewayID`) und schickte die Bridge als einzelnes `parent`-Objekt statt als Liste mit. Ab 0.2.0 hängt er per `ConnectParent` an der Bridge und legt nur das Gerät an (Forum 2026-06 und 2026-12, Store-Stand 0.1.7).
+- Die Konsolen-Meldung „Konnte Instanz nicht erstellen … nicht als Liste erstellt … keine gültige Verbindung“ beim Anlegen aus dem Konfigurator kam aus 0.1.7: Dort hatte der Konfigurator keine Elterninstanz (Bridge über die Property `GatewayID`) und schickte die Bridge als einzelnes `parent`-Objekt statt als Liste mit. Ab 0.2.0 hängt er an der Bridge (bis 0.2.2 per `ConnectParent`, danach über `GetCompatibleParents`) und legt nur das Gerät an (Forum 2026-06 und 2026-12, Store-Stand 0.1.7).
 
 Stand: geprüft gegen den Code am 01.12.2026
