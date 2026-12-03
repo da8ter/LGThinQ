@@ -5,7 +5,8 @@ declare(strict_types=1);
 /*
  * IPSModuleStrict: the kernel behaviour of IPSModuleCore with the typed signatures of Symcon's
  * ModuleStrictStubs (SymconStubs by Symcon GmbH, state 2025-11 with ProfileOrPresentation as
- * string|array; tests/fixtures/modulestrict_signatures.json, compared by sdk_test.php).
+ * string|array, without ConnectParent/RequireParent/ForceParent as since 17.10.2026;
+ * tests/fixtures/modulestrict_signatures.json, compared by sdk_test.php).
  * Overrides of a module must match them, and a call with a wrong type fails with a TypeError as
  * it does in Symcon. Where the kernel warns and has no value (a missing property or attribute, no
  * parent) the typed method returns the empty value of its type.
@@ -46,7 +47,7 @@ class IPSModuleStrict implements IPSModuleBase
         EnableAction as private coreEnableAction; DisableAction as private coreDisableAction;
         MaintainAction as private coreMaintainAction; GetIDForIdent as private coreGetIDForIdent;
         SendDataToParent as private coreSendDataToParent; SendDataToChildren as private coreSendDataToChildren;
-        ConnectParent as private coreConnectParent; RequireParent as private coreRequireParent;
+        ConnectParent as private; RequireParent as private; // not in Module Strict (SymconStubs since 17.10.2026)
         HasActiveParent as private coreHasActiveParent; RegisterMessage as private coreRegisterMessage;
         UnregisterMessage as private coreUnregisterMessage; GetMessageList as private coreGetMessageList;
         SetStatus as private coreSetStatus; GetStatus as private coreGetStatus; SetSummary as private coreSetSummary;
@@ -105,6 +106,12 @@ class IPSModuleStrict implements IPSModuleBase
     public function GetConfigurationForParent(): string
     {
         return (string)$this->coreGetConfigurationForParent();
+    }
+
+    /** Symcon 8.2+: the parents the console offers; without an override the console's own heuristic (not modelled here). */
+    public function GetCompatibleParents(): string
+    {
+        return '';
     }
 
     public function Translate(string $Text): string
@@ -332,18 +339,6 @@ class IPSModuleStrict implements IPSModuleBase
     {
         $this->coreSendDataToChildren($Data);
         return [];
-    }
-
-    protected function ConnectParent(string $ModuleID): bool
-    {
-        $this->coreConnectParent($ModuleID);
-        return true;
-    }
-
-    protected function RequireParent(string $ModuleID): bool
-    {
-        $this->coreRequireParent($ModuleID);
-        return true;
     }
 
     protected function HasActiveParent(): bool

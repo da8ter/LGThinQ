@@ -11,7 +11,12 @@ class LGThinQConfigurator extends IPSModuleStrict
     public function Create(): void
     {
         parent::Create();
-        $this->ConnectParent(self::GATEWAY_MODULE_GUID);
+    }
+
+    /** The console offers existing and new Bridges as parent (Symcon 8.2+); Module Strict has no ConnectParent. */
+    public function GetCompatibleParents(): string
+    {
+        return '{"type": "connect", "moduleIDs": ["' . self::GATEWAY_MODULE_GUID . '"]}';
     }
 
     public function ApplyChanges(): void
@@ -66,12 +71,11 @@ class LGThinQConfigurator extends IPSModuleStrict
                             'type'       => (string)$type,
                             'instanceID' => $existingID,
                             'create'     => [
-                                // Single-instance create: the Device binds itself to the
-                                // existing Bridge via ConnectParent(GATEWAY_MODULE_GUID) in
-                                // its own Create(). This is the proven pattern used by the
-                                // sibling configurators (HaConfigurator, x-sense-mqtt); a
-                                // create-chain is unnecessary for a direct Device->Bridge
-                                // parent relationship and risks creating a duplicate Bridge.
+                                // Single-instance create: the console connects the new Device
+                                // to the configurator's parent, the Bridge (Symcon docs,
+                                // Configurator, variant 1). A create-chain is unnecessary for
+                                // a direct Device->Bridge parent relationship and risks
+                                // creating a duplicate Bridge.
                                 'moduleID'      => self::DEVICE_MODULE_GUID,
                                 'configuration' => (object) [
                                     'DeviceID'  => (string)$deviceId,

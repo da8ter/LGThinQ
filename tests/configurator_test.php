@@ -11,7 +11,8 @@ World::start();
 $washer = World::$cloud->addExampleDevice('washer', 'Waschmaschine Keller');
 $ac = World::$cloud->addLiveAc();
 $conf = IPS_CreateInstance(CONFIGURATOR_GUID);
-check(Kernel::$instances[$conf]['connection'] === World::$bridge, 'Konfigurator verbindet sich mit der Bridge');
+check(json_decode(Kernel::$instances[$conf]['object']->GetCompatibleParents(), true) === ['type' => 'connect', 'moduleIDs' => [BRIDGE_GUID]], 'Konfigurator nennt der Konsole die Bridge als Eltern (GetCompatibleParents)');
+IPS_ConnectInstance($conf, World::$bridge); // the console, after the user picked the Bridge
 $existing = World::addDevice($ac);
 
 $form = json_decode((string)Kernel::$instances[$conf]['object']->GetConfigurationForm(), true);

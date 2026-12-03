@@ -71,10 +71,11 @@ final class World
         return $id;
     }
 
-    /** Like the configurator: IPS_CreateInstance (Create() connects to the Bridge), then DeviceID and Alias. */
+    /** Like the configurator: IPS_CreateInstance, the console connects it to the configurator's parent, then DeviceID and Alias. */
     public static function addDevice(string $deviceId, ?string $alias = null): int
     {
         $id = IPS_CreateInstance(DEVICE_GUID);
+        IPS_ConnectInstance($id, self::$bridge);
         IPS_SetProperty($id, 'DeviceID', $deviceId);
         IPS_SetProperty($id, 'Alias', $alias ?? (string)(self::$cloud->devices[$deviceId]['info']['alias'] ?? ''));
         IPS_ApplyChanges($id);

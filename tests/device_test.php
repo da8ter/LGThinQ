@@ -15,7 +15,7 @@ $pres = static fn(int $inst, string $ident): array => World::variable($inst, $id
 section('Einrichtung (Waschmaschine, LG-Beispiel)');
 World::start();
 [$w, $wid] = World::example('washer');
-check(Kernel::$instances[$w]['connection'] === World::$bridge, 'Create() verbindet das Gerät mit der vorhandenen Bridge');
+check(json_decode(Kernel::$instances[$w]['object']->GetCompatibleParents(), true) === ['type' => 'connect', 'moduleIDs' => [BRIDGE_GUID]], 'Gerät nennt der Konsole die Bridge als Eltern (GetCompatibleParents, auch vorhandene)');
 check(Kernel::$instances[$w]['status'] === IS_ACTIVE, 'Gerät mit DeviceID ist aktiv');
 check(World::attr($w, 'DeviceType') === 'DEVICE_WASHER', 'Gerätetyp aus der Geräteliste');
 $stored = json_decode((string)World::attr($w, 'LastProfile'), true);

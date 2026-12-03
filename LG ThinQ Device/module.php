@@ -38,7 +38,12 @@ class LGThinQDevice extends IPSModuleStrict
         // Timer registered at 0 (disabled); interval is set in ApplyChanges when needed
         $this->RegisterTimer('InitialUpdateStatus', 0, 'LGTQD_InitialSetup($_IPS[\'TARGET\']);');
         $this->RegisterTimer('UpdateEnergy', 0, 'LGTQD_UpdateEnergy($_IPS[\'TARGET\']);');
-        $this->ConnectParent(self::GATEWAY_MODULE_GUID);
+    }
+
+    /** The console offers existing and new Bridges as parent (Symcon 8.2+); Module Strict has no ConnectParent. */
+    public function GetCompatibleParents(): string
+    {
+        return '{"type": "connect", "moduleIDs": ["' . self::GATEWAY_MODULE_GUID . '"]}';
     }
 
     /** Variables that CleanupVariables(true) would delete, as a list with a sum. */

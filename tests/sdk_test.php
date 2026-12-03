@@ -5,8 +5,8 @@ declare(strict_types=1);
 /*
  * The kernel in memory itself: IPSModuleStrict carries the signatures of Symcon's
  * ModuleStrictStubs (tests/fixtures/modulestrict_signatures.json, taken from SymconStubs as of
- * 2025-11), and a module on it behaves like one on IPSModule, with the TypeError Symcon raises for
- * an argument of the wrong type.
+ * 2025-11, ConnectParent/RequireParent/ForceParent removed as there since 17.10.2026), and a module
+ * on it behaves like one on IPSModule, with the TypeError Symcon raises for an argument of the wrong type.
  */
 
 require __DIR__ . '/bootstrap.php';
@@ -81,8 +81,15 @@ foreach ((new ReflectionClass('IPSModuleStrict'))->getMethods() as $m) {
 check($wrong === [], $count . ' Methoden von IPSModuleStrict mit der Signatur der Stubs' . ($wrong === [] ? '' : ":\n  " . implode("\n  ", $wrong)));
 $sdkMethods = static fn(string $class): array => array_map(static fn(ReflectionMethod $m): string => $m->getName(),
     array_filter((new ReflectionClass($class))->getMethods(), static fn(ReflectionMethod $m): bool => !$m->isPrivate() && $m->getName() !== '__construct'));
-$missing = array_values(array_diff($sdkMethods('IPSModule'), $sdkMethods('IPSModuleStrict')));
-check($missing === [], 'jede Methode von IPSModule gibt es typisiert in IPSModuleStrict' . ($missing === [] ? '' : ': ' . implode(', ', $missing)));
+$missing = array_values(array_diff($sdkMethods('IPSModule'), $sdkMethods('IPSModuleStrict'), ['ConnectParent', 'RequireParent']));
+check($missing === [], 'jede Methode von IPSModule gibt es typisiert in IPSModuleStrict, außer ConnectParent/RequireParent' . ($missing === [] ? '' : ': ' . implode(', ', $missing)));
+$error = '';
+try {
+    (fn() => $this->ConnectParent(BRIDGE_GUID))->call(new StrictProbe(0));
+} catch (\Error $e) {
+    $error = $e->getMessage();
+}
+check($error !== '', 'ConnectParent gibt es in Module Strict nicht (SymconStubs seit 17.10.2026, gemeldet unter 9.1): ' . $error);
 
 section('Ein Modul auf IPSModuleStrict');
 Kernel::reset();
